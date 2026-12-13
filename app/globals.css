@@ -221,5 +221,5 @@ input, select, textarea { font: inherit; }
 .rise-2 { animation-delay: 0.15s; }
 .rise-3 { animation-delay: 0.3s; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.film-open { animation: film 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.45s both; }
+.film-open { animation: film 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.45s backwards; }
 @keyframes film { from { clip-path: inset(49.5% 0 49.5% 0); } to { clip-path: inset(0 0 0 0); } }
