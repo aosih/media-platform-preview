@@ -90,7 +90,7 @@ export function ClientPortal({ code, ev, cov, eta }: { code: string; ev: Ev; cov
         <img src={img(cov.img)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 to-black/20" />
         <div className="relative p-5 pt-24">
-          <h1 className="font-display text-[30px] font-bold m-0 leading-tight">{ev.title}</h1>
+          <h1 className="text-[32px] font-black m-0 leading-tight">{ev.title}</h1>
           <p className="m-0 mt-1 text-[#d9dde0]">
             {weekday(ev.date)} {hijri(ev.date)} · {greg(ev.date)} · {ev.venue}
           </p>

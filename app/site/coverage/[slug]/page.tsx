@@ -7,6 +7,7 @@ import { img } from "@/lib/util";
 import { Gallery } from "@/components/Gallery";
 import { ShareRow } from "@/components/site/ShareRow";
 import { QR } from "@/components/QR";
+import { YtThumb } from "@/components/YtThumb";
 import { Num } from "@/components/ui";
 
 export function generateStaticParams() {
@@ -35,15 +36,21 @@ export default async function CoveragePage({ params }: { params: Promise<{ slug:
 
   return (
     <main>
-      <section className="relative">
-        <img src={c.youtube ? `https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg` : img(c.img)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40" />
+      <section className="relative overflow-hidden">
+        {c.youtube ? (
+          <div className="absolute inset-0 overflow-hidden opacity-35">
+            <YtThumb id={c.youtube} className="w-full h-full object-cover" />
+          </div>
+        ) : (
+          <img src={img(c.img)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40" />
+        )}
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,17,19,.2), var(--bg))" }} />
         <div className="relative max-w-[960px] mx-auto px-4 pt-8 pb-10 sm:pt-12">
           <Link href="/site/works/" className="flex w-fit items-center gap-1 text-[15px] text-muted mb-10">
             <ArrowRight size={16} aria-hidden="true" /> كل الأعمال
           </Link>
           <span className="tag">{c.type}</span>
-          <h1 className="font-display text-[34px] sm:text-[48px] font-bold leading-tight mt-3 mb-2">{c.title}</h1>
+          <h1 className="text-[34px] sm:text-[52px] font-black leading-[1.15] mt-3 mb-3">{c.title}</h1>
           <p className="text-[16px] text-[#d9dde0] m-0">
             {weekday(c.date)} {hijri(c.date)} · {greg(c.date)} · {c.city}
           </p>

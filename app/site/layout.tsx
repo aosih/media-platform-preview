@@ -12,10 +12,10 @@ const NAV = [
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="brand min-h-dvh pb-[84px] md:pb-0">
+    <div className="brand brand-page min-h-dvh pb-[84px] md:pb-0">
       <div className="brand-bg" aria-hidden="true" />
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-[rgba(19,42,52,.82)] border-b hairline">
-        <div className="max-w-[1120px] mx-auto px-4 h-16 flex items-center gap-3">
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-[rgba(30,56,69,.82)] border-b hairline">
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 flex items-center gap-3">
           <Link href="/site/" className="flex items-center" aria-label={TENANT.title}>
             <Logo h={44} />
           </Link>
@@ -34,51 +34,42 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
       {children}
 
-      <footer id="contact" className="border-t hairline mt-16">
-        <div className="max-w-[1120px] mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
+      <footer id="contact" className="mt-24 border-t hairline">
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-[1.2fr_1fr_1fr] items-start">
           <div>
-            <Logo h={64} variant="color" />
-            <p className="text-muted m-0 mt-3 text-[15px]">{TENANT.tagline}</p>
+            <Logo h={120} variant="color" />
+            <p className="swash font-black text-[24px] mt-5 mb-0">{TENANT.tagline}</p>
           </div>
           <div>
-            <h2 className="label m-0 mb-3">تواصل</h2>
-            <ul className="m-0 p-0 list-none space-y-2 text-[15px]">
-              <li>
-                واتساب: <span className="num text-muted">{TENANT.phone}</span>
-              </li>
-              {TENANT.snapchat && (
-                <li>
-                  سناب: <span className="num text-muted">@{TENANT.snapchat}</span>
-                </li>
-              )}
-              {TENANT.tiktok && (
-                <li>
-                  تيك توك: <span className="num text-muted">@{TENANT.tiktok}</span>
-                </li>
-              )}
-              <li className="text-muted">يوتيوب: {TENANT.name}</li>
-            </ul>
+            <h2 className="text-[15px] font-medium text-muted m-0 mb-3">تواصل</h2>
+            <a href={`https://wa.me/${TENANT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="block text-[22px] font-bold num hover:text-accent">
+              {TENANT.phone}
+            </a>
+            <p className="text-muted text-[15px] mt-1 mb-0">واتساب واتصال</p>
+            {TENANT.snapchat && <p className="text-[15px] mt-3 mb-0">سناب <span className="num">@{TENANT.snapchat}</span></p>}
+            {TENANT.tiktok && <p className="text-[15px] mt-1 mb-0">تيك توك <span className="num">@{TENANT.tiktok}</span></p>}
+            <p className="text-[15px] mt-3 mb-0 text-muted">يوتيوب: {TENANT.name}</p>
           </div>
           <div>
-            <h2 className="label m-0 mb-3">للحجز</h2>
-            <Link href="/site/#book" className="btn btn-accent w-full md:w-auto">
+            <h2 className="text-[15px] font-medium text-muted m-0 mb-3">الحجز</h2>
+            <Link href="/site/#book" className="btn btn-accent">
               احجز تاريخ مناسبتك
             </Link>
-            <p className="label mt-3 mb-0">
-              <span className="num">{TENANT.domain}</span>
-            </p>
           </div>
         </div>
-        <div className="text-center label pb-6">
-          بُني على منصة {PLATFORM.name} ·{" "}
-          <Link href="/" className="underline underline-offset-4">
-            رجوع للمعاينة
-          </Link>
+        <div className="max-w-[1180px] mx-auto px-4 sm:px-6 py-5 border-t hairline flex flex-wrap justify-between gap-2 text-[14px] text-muted">
+          <span className="num">{TENANT.domain}</span>
+          <span>
+            بُني على منصة {PLATFORM.name}،{" "}
+            <Link href="/" className="underline underline-offset-4 hover:text-text">
+              رجوع للمعاينة
+            </Link>
+          </span>
         </div>
       </footer>
 
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t hairline bg-[rgba(19,42,52,.95)] backdrop-blur-md"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t hairline bg-[rgba(30,56,69,.96)] backdrop-blur-md"
         aria-label="التنقل السريع"
       >
         <div className="grid grid-cols-5 h-[72px] px-1 pb-[env(safe-area-inset-bottom)]">

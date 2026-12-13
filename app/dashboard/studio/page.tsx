@@ -20,25 +20,29 @@ const TEMPLATES: { k: T; label: string; w: number; h: number; hint: string }[] =
 ];
 
 let fontCSS: Promise<string> | null = null;
+const WEIGHTS: [number, string][] = [
+  [300, "Light"],
+  [400, "Regular"],
+  [500, "Medium"],
+  [700, "Bold"],
+  [900, "Black"],
+];
+/** خط ثمانية مضمّن داخل الصورة المصدّرة */
 async function embedFonts() {
   if (!fontCSS) {
     fontCSS = (async () => {
-      const href = (document.querySelector('link[href*="fonts.googleapis.com/css2"]') as HTMLLinkElement | null)?.href;
-      if (!href) return "";
-      let css = await (await fetch(href)).text();
-      const urls = Array.from(new Set(css.match(/url\((https:[^)]+)\)/g)?.map((u) => u.slice(4, -1)) ?? []));
-      await Promise.all(
-        urls.map(async (u) => {
-          const b = await (await fetch(u)).blob();
+      const faces = await Promise.all(
+        WEIGHTS.map(async ([w, name]) => {
+          const b = await (await fetch(asset(`/fonts/thmanyah-sans-${name}.woff2`))).blob();
           const data = await new Promise<string>((r) => {
             const fr = new FileReader();
             fr.onload = () => r(fr.result as string);
             fr.readAsDataURL(b);
           });
-          css = css.split(u).join(data);
+          return `@font-face{font-family:"Thmanyah Sans";src:url(${data}) format("woff2");font-weight:${w};}`;
         })
       );
-      return css;
+      return faces.join("\n");
     })().catch(() => "");
   }
   return fontCSS;
@@ -126,7 +130,7 @@ export default function Studio() {
         <div ref={box} className="flex justify-center">
           <div className="rounded-[14px] overflow-hidden shadow-2xl border hairline" style={{ width: tpl.w * scale, height: tpl.h * scale }}>
             <div style={{ transform: `scale(${scale})`, transformOrigin: "top right", width: tpl.w, height: tpl.h }}>
-              <div ref={node} dir="rtl" style={{ width: tpl.w, height: tpl.h, fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}>
+              <div ref={node} dir="rtl" style={{ width: tpl.w, height: tpl.h, fontFamily: "'Thmanyah Sans', sans-serif" }}>
                 {t === "event" && ev && <EventStory ev={ev} />}
                 {t === "week" && <WeekStory list={upcoming.filter((e) => daysFromToday(e.date) <= 7)} />}
                 {t === "done" && <DoneStory title={doneCov.title} date={doneCov.date} city={doneCov.city} image={doneCov.img} />}
@@ -206,7 +210,7 @@ function EventStory({ ev }: { ev: Ev }) {
       <Brand />
       <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 36 }}>
         <Pill>{label}</Pill>
-        <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 124, lineHeight: 1.15 }}>{ev.title}</div>
+        <div style={{ fontWeight: 900, fontSize: 124, lineHeight: 1.15 }}>{ev.title}</div>
         <div style={{ fontSize: 52, fontWeight: 600 }}>
           {weekday(ev.date)} {hijri(ev.date)}
         </div>
@@ -226,7 +230,7 @@ function WeekStory({ list }: { list: Ev[] }) {
   return (
     <div style={{ width: "100%", height: "100%", background: "linear-gradient(180deg,#1E3845,#10222b)", padding: 96, color: ink, display: "flex", flexDirection: "column" }}>
       <Brand />
-      <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 112, marginTop: 120, lineHeight: 1.1 }}>جدول الأسبوع</div>
+      <div style={{ fontWeight: 900, fontSize: 112, marginTop: 120, lineHeight: 1.1 }}>جدول الأسبوع</div>
       <div style={{ fontSize: 44, color: soft, marginTop: 20 }}>
         {hijri(today(), false)} – {list.length ? hijri(list[list.length - 1].date) : ""}
       </div>
@@ -258,7 +262,7 @@ function DoneStory({ title, date, city, image }: { title: string; date: string; 
       <Brand />
       <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 36 }}>
         <Pill>تمت التغطية بحمد الله</Pill>
-        <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 124, lineHeight: 1.15 }}>{title}</div>
+        <div style={{ fontWeight: 900, fontSize: 124, lineHeight: 1.15 }}>{title}</div>
         <div style={{ fontSize: 48, color: soft }}>
           {hijri(date)} · {city}
         </div>
@@ -275,7 +279,7 @@ function PackagesPost() {
   return (
     <div style={{ width: "100%", height: "100%", background: "linear-gradient(180deg,#1E3845,#10222b)", padding: 88, color: ink, display: "flex", flexDirection: "column" }}>
       <Brand size={0.85} />
-      <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 96, marginTop: 64 }}>باقات التغطية</div>
+      <div style={{ fontWeight: 900, fontSize: 96, marginTop: 64 }}>باقات التغطية</div>
       <div style={{ marginTop: 44, display: "flex", flexDirection: "column", gap: 24 }}>
         {PACKAGES.map((p) => (
           <div key={p.id} style={{ background: "rgba(255,255,255,.06)", borderRadius: 32, padding: "30px 40px" }}>

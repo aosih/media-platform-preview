@@ -31,7 +31,7 @@ export default function DashHome() {
       <p className="label m-0">
         {weekday(today())} {hijri(today())} · {greg(today())}
       </p>
-      <h1 className="text-[26px] sm:text-[30px] font-bold mt-1 mb-2">مساء الخير يا {TENANT.shortName}</h1>
+      <h1 className="text-[28px] sm:text-[34px] font-black mt-1 mb-2">مساء الخير يا {TENANT.shortName}</h1>
       <p className="text-[17px] text-muted m-0 mb-6 max-w-[60ch]">{verdict}</p>
 
       <dl className="grid grid-cols-3 gap-3 m-0 mb-6">

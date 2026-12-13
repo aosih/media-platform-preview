@@ -36,7 +36,7 @@ npm run build      # يطلع موقع ثابت في out/
 
 ## التقنية
 
-Next.js 16 (App Router، تصدير ثابت) · TypeScript · Tailwind CSS 4 · RTL كامل · التاريخ الهجري من `Intl` (أم القرى) بدون مكتبات.
+Next.js 16 (App Router، تصدير ثابت) · TypeScript · Tailwind CSS 4 · خط ثمانية (ملفات woff2 الأصلية بدون تعديل) · RTL كامل · التاريخ الهجري من `Intl` (أم القرى) بدون مكتبات.
 مكتبات الواجهة: `lucide-react` للأيقونات، `qrcode` لرموز QR، `html-to-image` لتصدير التصاميم كصور.
 
 ## الخطوة الجاية (الباك اند)

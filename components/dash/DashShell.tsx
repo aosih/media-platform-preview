@@ -56,7 +56,7 @@ export function DashShell({ children }: { children: React.ReactNode }) {
       {/* الشريط الجانبي */}
       <aside className="hidden lg:flex flex-col w-[256px] flex-none border-e hairline sticky top-0 h-dvh p-4">
         <Link href="/" className="flex items-center gap-2 px-2 mb-6 mt-1">
-          <span className="font-display text-[22px] font-bold">{PLATFORM.name}</span>
+          <span className="text-[24px] font-black">{PLATFORM.name}</span>
           <span className="label">معاينة</span>
         </Link>
         <nav className="flex flex-col gap-0.5" aria-label="لوحة التحكم">
@@ -144,7 +144,7 @@ export function PageHead({ title, sub, action }: { title: string; sub?: React.Re
   return (
     <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
       <div>
-        <h1 className="text-[26px] sm:text-[28px] font-bold m-0 leading-tight">{title}</h1>
+        <h1 className="text-[28px] sm:text-[32px] font-black m-0 leading-tight">{title}</h1>
         {sub && <p className="text-muted m-0 mt-1">{sub}</p>}
       </div>
       {action}

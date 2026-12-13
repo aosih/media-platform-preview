@@ -40,7 +40,7 @@ export default async function GuestPage({ params }: { params: Promise<{ code: st
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 to-black/10" />
         <div className="relative p-5 pt-28">
           <p className="m-0 text-[15px] text-[#d9dde0]">أهلًا بكم في</p>
-          <h1 className="font-display text-[30px] font-bold m-0 leading-tight">{ev.title}</h1>
+          <h1 className="text-[32px] font-black m-0 leading-tight">{ev.title}</h1>
           <p className="m-0 mt-1 text-[#d9dde0]">
             {weekday(ev.date)} {hijri(ev.date)} · {greg(ev.date)}
           </p>
