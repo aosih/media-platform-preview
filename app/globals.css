@@ -156,3 +156,19 @@ input, select, textarea { font: inherit; }
   .print-area, .print-area * { visibility: visible; }
   .print-area { position: absolute; inset: 0 0 auto 0; box-shadow: none !important; max-width: none !important; }
 }
+
+/* هوية الإعلامي: الأزرق البترولي من الصورة اللي أرسلها */
+.brand {
+  --bg: #132a34;
+  --surface: #1f3a47;
+  --surface-2: #26444f;
+  --line: rgba(255, 255, 255, 0.1);
+  --muted: #b9c7cd;
+  --faint: #9aaeb7;
+}
+.brand-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #1e3845 0%, #172f3a 45%, #10222b 100%);
+}

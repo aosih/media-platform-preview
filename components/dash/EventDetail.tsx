@@ -360,7 +360,7 @@ function QuoteDoc({ ev, left, paidSum }: { ev: Ev; left: number; paidSum: number
           <div>
             <div className="font-display text-[26px] font-bold">{TENANT.name}</div>
             <div className="text-[14px] text-[#5b6066]">
-              {TENANT.role} · <span className="num">{TENANT.domain}</span>
+              {TENANT.tagline} · <span className="num">{TENANT.domain}</span>
             </div>
           </div>
           <div className="text-end">

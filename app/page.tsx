@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Globe, LayoutDashboard, QrCode, UserRound } from "lucide-react";
 import { PLATFORM, TENANT } from "@/lib/config";
-import { Monogram } from "@/components/ui";
+import { Logo } from "@/components/Logo";
 
 const SURFACES = [
   {
@@ -9,7 +9,7 @@ const SURFACES = [
     icon: Globe,
     title: "موقع الإعلامي",
     text: "اللي يشوفه العميل: الأعمال، جدول المناسبات، والحجز عبر واتساب.",
-    tag: rakanDomain(),
+    tag: "الحجز يفتح واتسابه مباشرة",
   },
   {
     href: "/dashboard/",
@@ -34,10 +34,6 @@ const SURFACES = [
   },
 ];
 
-function rakanDomain() {
-  return TENANT.domain;
-}
-
 const TRY = [
   "افتح موقع الإعلامي واطلب تغطية من النموذج.",
   "ادخل لوحة التحكم ← الطلبات، بتلقى طلبك وصل قبل الواتساب.",
@@ -50,16 +46,16 @@ export default function Hub() {
   return (
     <main className="max-w-[880px] mx-auto px-4 sm:px-6 py-10 sm:py-16">
       <header className="flex items-center gap-3 mb-8">
-        <Monogram letter={TENANT.initial} size={48} />
         <div>
           <div className="label">معاينة مبدئية · {PLATFORM.name}</div>
           <h1 className="text-[26px] sm:text-[32px] font-bold m-0 leading-tight">منصة الإعلاميين</h1>
         </div>
+        <Logo h={64} variant="color" className="ms-auto" />
       </header>
 
       <p className="text-muted m-0 mb-8 max-w-[60ch]">
-        كل إعلامي له موقعه بدومينه وهويته، ونظام واحد يدير فيه حجوزاته ومناسباته وتغطياته وفلوسه. البيانات هنا تجريبية باسم «{TENANT.name}»
-        ونبدلها باسمك وأعمالك.
+        كل إعلامي له موقعه بدومينه وهويته، ونظام واحد يدير فيه حجوزاته ومناسباته وتغطياته وفلوسه. هذي النسخة مبنية باسم «{TENANT.title}» وشعاره
+        وألوانه، مع فيديو حقيقي من قناته. باقي المناسبات والأرقام تجريبية.
       </p>
 
       <div className="grid sm:grid-cols-2 gap-3">

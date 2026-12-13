@@ -7,7 +7,7 @@ import QRCode from "qrcode";
 import { COVERAGES, EVENTS, PACKAGES, type Ev } from "@/lib/data";
 import { TENANT } from "@/lib/config";
 import { daysFromToday, greg, hijri, hijriMonthName, hijriParts, today, weekday } from "@/lib/date";
-import { BASE, img } from "@/lib/util";
+import { BASE, asset, img } from "@/lib/util";
 import { Page, PageHead } from "@/components/dash/DashShell";
 
 type T = "event" | "week" | "packages" | "done" | "card";
@@ -15,7 +15,7 @@ const TEMPLATES: { k: T; label: string; w: number; h: number; hint: string }[] =
   { k: "event", label: "إعلان تغطية", w: 1080, h: 1920, hint: "ستوري سناب" },
   { k: "week", label: "جدول الأسبوع", w: 1080, h: 1920, hint: "ستوري سناب" },
   { k: "done", label: "تمت التغطية", w: 1080, h: 1920, hint: "ستوري سناب" },
-  { k: "packages", label: "الباقات", w: 1080, h: 1350, hint: "للإرسال بالواتساب" },
+  { k: "packages", label: "الباقات", w: 1080, h: 1350, hint: "للإرسال بالواتساب فقط — ما تظهر بالموقع" },
   { k: "card", label: "البطاقة الإعلامية", w: 1080, h: 1080, hint: "بطاقة رقمية" },
 ];
 
@@ -177,34 +177,14 @@ const ink = "#f4f1ea";
 const soft = "rgba(244,241,234,.72)";
 
 function Brand({ size = 1 }: { size?: number }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 24 * size }}>
-      <div
-        style={{
-          width: 112 * size,
-          height: 112 * size,
-          borderRadius: 999,
-          background: "var(--accent)",
-          color: "#16130c",
-          display: "grid",
-          placeItems: "center",
-          fontFamily: "'Reem Kufi', sans-serif",
-          fontWeight: 700,
-          fontSize: 56 * size,
-        }}
-      >
-        {TENANT.initial}
-      </div>
-      <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 56 * size, color: ink }}>{TENANT.name}</div>
-    </div>
-  );
+  return <img src={asset(TENANT.logoColor)} alt="" style={{ height: 170 * size, width: "auto", display: "block", alignSelf: "flex-start", objectFit: "contain" }} />;
 }
 
 function Bg({ image, children }: { image: string; children: React.ReactNode }) {
   return (
-    <div style={{ position: "relative", width: "100%", height: "100%", background: "#0e1113", overflow: "hidden" }}>
+    <div style={{ position: "relative", width: "100%", height: "100%", background: "#10222b", overflow: "hidden" }}>
       <img src={img(image)} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.75 }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(10,12,14,.55) 0%, rgba(10,12,14,.25) 40%, rgba(10,12,14,.92) 78%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(16,34,43,.7) 0%, rgba(16,34,43,.3) 40%, rgba(16,34,43,.95) 78%)" }} />
       <div style={{ position: "relative", height: "100%", padding: 96, display: "flex", flexDirection: "column", color: ink }}>{children}</div>
     </div>
   );
@@ -235,8 +215,8 @@ function EventStory({ ev }: { ev: Ev }) {
         </div>
       </div>
       <div style={{ marginTop: 96, paddingTop: 40, borderTop: "2px solid rgba(255,255,255,.18)", fontSize: 40, color: soft, display: "flex", justifyContent: "space-between" }}>
-        <span>تابعونا مباشر على سناب</span>
-        <span style={{ direction: "ltr", color: ink, fontWeight: 600 }}>@{TENANT.snapchat}</span>
+        <span>للحجز واتساب</span>
+        <span style={{ direction: "ltr", color: ink, fontWeight: 600 }}>{TENANT.phone}</span>
       </div>
     </Bg>
   );
@@ -244,7 +224,7 @@ function EventStory({ ev }: { ev: Ev }) {
 
 function WeekStory({ list }: { list: Ev[] }) {
   return (
-    <div style={{ width: "100%", height: "100%", background: "linear-gradient(180deg,#1b2125,#0c0f11)", padding: 96, color: ink, display: "flex", flexDirection: "column" }}>
+    <div style={{ width: "100%", height: "100%", background: "linear-gradient(180deg,#1E3845,#10222b)", padding: 96, color: ink, display: "flex", flexDirection: "column" }}>
       <Brand />
       <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 112, marginTop: 120, lineHeight: 1.1 }}>جدول الأسبوع</div>
       <div style={{ fontSize: 44, color: soft, marginTop: 20 }}>
@@ -293,7 +273,7 @@ function DoneStory({ title, date, city, image }: { title: string; date: string; 
 
 function PackagesPost() {
   return (
-    <div style={{ width: "100%", height: "100%", background: "linear-gradient(180deg,#1b2125,#0c0f11)", padding: 88, color: ink, display: "flex", flexDirection: "column" }}>
+    <div style={{ width: "100%", height: "100%", background: "linear-gradient(180deg,#1E3845,#10222b)", padding: 88, color: ink, display: "flex", flexDirection: "column" }}>
       <Brand size={0.85} />
       <div style={{ fontFamily: "'Reem Kufi', sans-serif", fontWeight: 700, fontSize: 96, marginTop: 64 }}>باقات التغطية</div>
       <div style={{ marginTop: 44, display: "flex", flexDirection: "column", gap: 24 }}>
@@ -310,27 +290,24 @@ function PackagesPost() {
           </div>
         ))}
       </div>
-      <div style={{ marginTop: "auto", fontSize: 34, color: soft }}>خارج الطائف يضاف 500 ر.س للتنقل</div>
+      <div style={{ marginTop: "auto", fontSize: 34, color: soft }}>للحجز واتساب {TENANT.phone}</div>
     </div>
   );
 }
 
 function MediaCard({ qr }: { qr: string }) {
   return (
-    <div style={{ width: "100%", height: "100%", background: "linear-gradient(160deg,#20272c,#0c0f11)", padding: 96, color: ink, display: "flex", flexDirection: "column" }}>
+    <div style={{ width: "100%", height: "100%", background: "linear-gradient(160deg,#1E3845,#10222b)", padding: 96, color: ink, display: "flex", flexDirection: "column" }}>
       <Brand />
       <div style={{ fontSize: 52, marginTop: 56, color: soft, lineHeight: 1.5 }}>
-        {TENANT.role}
+        {TENANT.tagline}
         <br />
-        {TENANT.region}
+        <span style={{ fontSize: 40 }}>{TENANT.role}</span>
       </div>
       <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
         <div style={{ fontSize: 42, lineHeight: 1.9 }}>
           <div>
-            سناب <span style={{ direction: "ltr", unicodeBidi: "isolate", color: soft }}>@{TENANT.snapchat}</span>
-          </div>
-          <div>
-            تيك توك <span style={{ direction: "ltr", unicodeBidi: "isolate", color: soft }}>@{TENANT.tiktok}</span>
+            واتساب <span style={{ direction: "ltr", unicodeBidi: "isolate", color: soft }}>{TENANT.phone}</span>
           </div>
           <div style={{ direction: "ltr", textAlign: "right", fontWeight: 700, color: "var(--accent)" }}>{TENANT.domain}</div>
         </div>

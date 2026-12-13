@@ -5,7 +5,7 @@ import { CheckCircle2, ExternalLink } from "lucide-react";
 import { ACCENTS, TENANT } from "@/lib/config";
 import { useAccent, useLocal } from "@/lib/store";
 import { Page, PageHead } from "@/components/dash/DashShell";
-import { Monogram } from "@/components/ui";
+import { Logo } from "@/components/Logo";
 
 const BOOKING = [
   { k: "form-wa", label: "نموذج ثم واتساب", sub: "الطلب ينحفظ عندك ويكمل العميل بالواتساب" },
@@ -18,7 +18,6 @@ const SECTIONS = [
   { k: "stats", label: "الإنجازات والأرقام", def: true },
   { k: "reviews", label: "التقييمات", def: true },
   { k: "partners", label: "الشركاء والرعاة", def: true },
-  { k: "prices", label: "الأسعار والباقات", def: false },
 ];
 
 export default function Settings() {
@@ -42,10 +41,15 @@ export default function Settings() {
         <section className="card p-5 grid gap-5">
           <h2 className="text-[17px] font-semibold m-0">الهوية</h2>
           <div className="flex items-center gap-4">
-            <Monogram letter={TENANT.initial} size={64} />
+            <span className="rounded-[14px] p-3" style={{ background: TENANT.brand }}>
+              <Logo h={64} variant="color" />
+            </span>
             <div>
-              <div className="font-display text-[22px] font-semibold">{TENANT.name}</div>
-              <div className="text-muted text-[15px]">{TENANT.role}</div>
+              <div className="font-semibold text-[18px]">{TENANT.title}</div>
+              <div className="text-muted text-[15px]">{TENANT.tagline}</div>
+              <div className="label mt-1">
+                لون الخلفية <span className="num">{TENANT.brand}</span>
+              </div>
             </div>
           </div>
           <fieldset className="m-0 p-0 border-0">
@@ -123,7 +127,6 @@ export default function Settings() {
                   <label className="flex items-center justify-between gap-3 py-3 min-h-11 cursor-pointer">
                     <span>
                       {s.label}
-                      {s.k === "prices" && <span className="block label">مقفل: التفاوض على السعر بالواتساب</span>}
                     </span>
                     <input
                       type="checkbox"

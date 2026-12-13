@@ -11,7 +11,8 @@ import { useLocal } from "@/lib/store";
 import { img, waLink } from "@/lib/util";
 import { Gallery } from "@/components/Gallery";
 import { QR } from "@/components/QR";
-import { Monogram, SAR, StageTrack } from "@/components/ui";
+import { SAR, StageTrack } from "@/components/ui";
+import { Logo } from "@/components/Logo";
 
 const DEMO_CODE = "4821";
 
@@ -33,7 +34,8 @@ export function ClientPortal({ code, ev, cov, eta }: { code: string; ev: Ev; cov
 
   if (!ok) {
     return (
-      <main className="min-h-dvh grid place-items-center px-4">
+      <main className="brand min-h-dvh grid place-items-center px-4">
+        <div className="brand-bg" aria-hidden="true" />
         <form
           className="card p-6 w-full max-w-[380px] text-center"
           onSubmit={(e) => {
@@ -42,7 +44,9 @@ export function ClientPortal({ code, ev, cov, eta }: { code: string; ev: Ev; cov
             else setBad(true);
           }}
         >
-          <Monogram letter={TENANT.initial} size={52} />
+          <div className="flex justify-center">
+            <Logo h={96} variant="color" />
+          </div>
           <h1 className="text-[22px] font-semibold mt-4 mb-1">{ev.title}</h1>
           <p className="text-muted m-0 mb-5 text-[15px]">صفحة خاصة بأصحاب المناسبة. اكتب الرمز اللي وصلك من {TENANT.shortName}.</p>
           <label className="grid gap-2 text-start">
@@ -75,13 +79,11 @@ export function ClientPortal({ code, ev, cov, eta }: { code: string; ev: Ev; cov
   const favMsg = `هلا ${TENANT.shortName}، هذي الصور اللي اخترناها من ${ev.title}: ${fav.map((k) => Number(k.split("-")[1]) + 1).join("، ")}`;
 
   return (
-    <main className="max-w-[720px] mx-auto px-4 pb-16">
-      <header className="flex items-center gap-3 py-5">
-        <Monogram letter={TENANT.initial} size={40} />
-        <div className="min-w-0">
-          <div className="font-display text-[18px] font-semibold">{TENANT.name}</div>
-          <div className="label">صفحة مناسبتكم الخاصة</div>
-        </div>
+    <main className="brand max-w-[720px] mx-auto px-4 pb-16">
+      <div className="brand-bg" aria-hidden="true" />
+      <header className="flex items-center justify-between gap-3 py-4">
+        <Logo h={52} />
+        <div className="label">صفحة مناسبتكم الخاصة</div>
       </header>
 
       <section className="relative rounded-[20px] overflow-hidden mb-4">

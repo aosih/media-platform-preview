@@ -1,7 +1,7 @@
 // بيانات تجريبية للمعاينة فقط
 
-export type EventType = "زواج" | "ملكة" | "حفل قبلي" | "ضيافة" | "افتتاح" | "تخرج" | "ملتقى" | "أخرى";
-export const EVENT_TYPES: EventType[] = ["زواج", "ملكة", "حفل قبلي", "ضيافة", "افتتاح", "تخرج", "ملتقى", "أخرى"];
+export type EventType = "زواج" | "ملكة" | "مناسبة عائلية" | "تخرج" | "تغطية رسمية" | "تصوير عقاري" | "أخرى";
+export const EVENT_TYPES: EventType[] = ["زواج", "ملكة", "مناسبة عائلية", "تخرج", "تغطية رسمية", "تصوير عقاري", "أخرى"];
 
 export type Stage = 0 | 1 | 2 | 3 | 4; // الطلب، التأكيد، يوم المناسبة، المونتاج، التسليم
 export const STAGES = ["الحجز", "التأكيد", "يوم المناسبة", "المونتاج", "التسليم"];
@@ -48,7 +48,7 @@ export interface Ev {
 }
 
 export const TEAM = [
-  { id: "t0", name: "راكان", role: "صاحب الحساب", perm: "كل الصلاحيات" },
+  { id: "t0", name: "عبدالله", role: "صاحب الحساب", perm: "كل الصلاحيات" },
   { id: "t1", name: "سلمان", role: "مصور فيديو", perm: "المناسبات المسندة له" },
   { id: "t2", name: "عبدالرحمن", role: "مونتير", perm: "المونتاج والتسليم" },
   { id: "t3", name: "ياسر", role: "فوتوغراف ودرون", perm: "المناسبات المسندة له" },
@@ -59,7 +59,7 @@ export const PACKAGES = [
   { id: "p1", name: "تغطية سناب مختصرة", price: 1800, items: ["تصوير بالجوال 20–30 دقيقة", "نشر في سناب", "مقطع ملخص"] },
   { id: "p2", name: "فيديو وفوتوغراف", price: 3200, items: ["مصور فيديو", "مصور فوتوغراف", "فيلم 5 دقائق", "ألبوم إلكتروني"] },
   { id: "p3", name: "الباقة الشاملة", price: 4500, items: ["فيديو وفوتوغراف ودرون", "تصميم الدعوة", "نشر وتغطية سناب", "فيلم كامل وريلز"] },
-  { id: "p4", name: "الحفلات القبلية", price: 6500, items: ["فريق 3 مصورين", "نقل مباشر سناب", "فيلم الحفل", "صور القصائد والعرضة"] },
+  { id: "p4", name: "التغطيات الرسمية", price: 6500, items: ["فريق 3 مصورين", "تغطية مباشرة", "فيلم الفعالية", "صور للنشر الإعلامي"] },
 ];
 export const OUT_OF_TOWN_FEE = 500;
 
@@ -121,9 +121,9 @@ export const EVENTS: Ev[] = [
   }),
   base({
     id: "e22",
-    title: "حفل تكريم أبناء القبيلة",
-    publicTitle: "حفل قبلي — تربة",
-    type: "حفل قبلي",
+    title: "حفل تكريم أبناء الأسرة",
+    publicTitle: "مناسبة عائلية — تربة",
+    type: "مناسبة عائلية",
     date: "2026-12-18",
     time: "4:00 م",
     city: "تربة",
@@ -154,7 +154,8 @@ export const EVENTS: Ev[] = [
   base({
     id: "e24",
     title: "افتتاح مقهى رواق",
-    type: "افتتاح",
+    publicTitle: "تغطية رسمية — الطائف",
+    type: "تغطية رسمية",
     date: "2026-12-25",
     time: "7:00 م",
     city: "الطائف",
@@ -194,7 +195,8 @@ export const EVENTS: Ev[] = [
   base({
     id: "e27",
     title: "ملتقى رواد الأعمال بالطائف",
-    type: "ملتقى",
+    publicTitle: "تغطية رسمية — الطائف",
+    type: "تغطية رسمية",
     date: "2027-01-14",
     time: "5:00 م",
     city: "الطائف",
@@ -236,9 +238,9 @@ export const EVENTS: Ev[] = [
   }),
   base({
     id: "e11",
-    title: "حفل قبلي — عرضة وقصائد",
-    publicTitle: "حفل قبلي — رنية",
-    type: "حفل قبلي",
+    title: "حفل عائلة آل سالم",
+    publicTitle: "مناسبة عائلية — رنية",
+    type: "مناسبة عائلية",
     date: "2026-12-11",
     time: "4:00 م",
     city: "رنية",
@@ -257,6 +259,20 @@ export const EVENTS: Ev[] = [
     img: "c12",
   }),
   // ——— مكتملة
+  base({
+    id: "e06",
+    title: "حفل زواج مسعد بن عبدالله الغرمول",
+    publicTitle: "زواج — قاعة اليخت",
+    type: "زواج",
+    date: "2026-12-07",
+    city: "—",
+    venue: "قاعة اليخت للاحتفالات",
+    stage: 4,
+    price: 4500,
+    payments: [{ label: "كامل المبلغ", amount: 4500, date: "2026-12-07" }],
+    coverage: "ghormul-wedding",
+    img: "c01",
+  }),
   base({
     id: "e05",
     title: "ملكة الشاب ناصر",
@@ -288,7 +304,8 @@ export const EVENTS: Ev[] = [
   base({
     id: "e03",
     title: "افتتاح مطعم سنبلة",
-    type: "افتتاح",
+    publicTitle: "تغطية رسمية — الطائف",
+    type: "تغطية رسمية",
     date: "2026-11-27",
     time: "6:00 م",
     city: "الطائف",
@@ -357,6 +374,8 @@ export interface Coverage {
   img: string;
   photos: string[];
   video: string; // عنوان الفيديو (يوتيوب)
+  youtube?: string; // معرّف فيديو يوتيوب حقيقي
+  real?: boolean;
   views: number;
   visibility: Visibility;
   publishAt?: string;
@@ -366,6 +385,22 @@ export interface Coverage {
 const photoSet = (start: number) => Array.from({ length: 9 }, (_, i) => `c${String(((start + i * 5) % 12) + 1).padStart(2, "0")}`);
 
 export const COVERAGES: Coverage[] = [
+  {
+    slug: "ghormul-wedding",
+    eventId: "e06",
+    title: "حفل زواج مسعد بن عبدالله الغرمول",
+    type: "زواج",
+    date: "2026-12-07",
+    city: "قاعة اليخت للاحتفالات",
+    img: "c01",
+    photos: photoSet(5),
+    video: "فيلم الحفل — من قناة عبدالله بن مبارك",
+    youtube: "WAi5P_fEJZ4",
+    real: true,
+    views: 0,
+    visibility: "عام",
+    summary: "تغطية حفل زواج مسعد بن عبدالله الغرمول في قاعة اليخت للاحتفالات. الفيديو يعرض مباشرة من يوتيوب، والصور تُسلّم لأصحاب الحفل من مجلد قوقل درايف.",
+  },
   {
     slug: "turki-wedding",
     eventId: "e10",
@@ -413,7 +448,7 @@ export const COVERAGES: Coverage[] = [
     slug: "sunbula-opening",
     eventId: "e03",
     title: "افتتاح مطعم سنبلة",
-    type: "افتتاح",
+    type: "تغطية رسمية",
     date: "2026-11-27",
     city: "الطائف",
     img: "c11",
@@ -468,8 +503,8 @@ export const COVERAGES: Coverage[] = [
   {
     slug: "tribal-raniyah",
     eventId: "e11",
-    title: "حفل قبلي — عرضة وقصائد",
-    type: "حفل قبلي",
+    title: "حفل عائلة آل سالم",
+    type: "مناسبة عائلية",
     date: "2026-12-11",
     city: "رنية",
     img: "c12",
@@ -477,7 +512,7 @@ export const COVERAGES: Coverage[] = [
     video: "العرضة كاملة — 12 دقيقة",
     views: 0,
     visibility: "مخفي",
-    summary: "حفل قبلي في ميدان رنية بالعرضة والقصائد.",
+    summary: "حفل عائلي في رنية، تغطية فيديو وفوتوغراف.",
   },
 ];
 
@@ -531,7 +566,7 @@ export const REQUESTS: BookingRequest[] = [
     id: "r3",
     name: "جمعية نماء",
     phone: "05xxxxxx13",
-    type: "ملتقى",
+    type: "تغطية رسمية",
     date: "2027-01-20",
     city: "الطائف",
     venue: "مركز الملك فهد الثقافي",
@@ -570,16 +605,16 @@ export const REQUESTS: BookingRequest[] = [
 
 export const REVIEWS = [
   { name: "أبو فيصل", event: "زواج", text: "تعامل راقي وتسليم قبل الموعد، والفيلم طلع أحلى من المتوقع.", stars: 5 },
-  { name: "مطعم سنبلة", event: "افتتاح", text: "الإعلان جاب لنا زحمة أول أسبوع. شغل مرتب ومواعيد مضبوطة.", stars: 5 },
-  { name: "لجنة حفل رنية", event: "حفل قبلي", text: "نقل مباشر للعرضة والقصائد، وصلت التغطية للجماعة كلهم.", stars: 5 },
+  { name: "مطعم سنبلة", event: "تغطية رسمية", text: "الإعلان جاب لنا زحمة أول أسبوع. شغل مرتب ومواعيد مضبوطة.", stars: 5 },
+  { name: "أبو سالم", event: "مناسبة عائلية", text: "الصور والفيديو وصلت للأهل كلهم من رابط واحد. شغل مرتب.", stars: 5 },
   { name: "أبو سلطان", event: "زواج", text: "صفحة الحفل والروابط سهلت علينا نوزع الصور على الأهل.", stars: 4 },
 ];
 
 export const PARTNERS = [
   { name: "قاعة الماسة", kind: "قاعة", code: "" },
-  { name: "مراسم الطائف للضيافة", kind: "ضيافة", code: "RAKAN10" },
+  { name: "مراسم الطائف للضيافة", kind: "ضيافة", code: "MUBARAK10" },
   { name: "ورود السحاب", kind: "تنسيق ورد", code: "" },
-  { name: "مطبعة الكرت", kind: "دعوات وطباعة", code: "RK15" },
+  { name: "مطبعة الكرت", kind: "دعوات وطباعة", code: "BM15" },
 ];
 
 export const STATS = {
@@ -589,9 +624,9 @@ export const STATS = {
   years: 9,
   byType: [
     { label: "زواجات", n: 742 },
-    { label: "حفلات قبلية", n: 214 },
+    { label: "مناسبات عائلية", n: 214 },
     { label: "ملكات", n: 168 },
-    { label: "افتتاحات وفعاليات", n: 124 },
+    { label: "تغطيات رسمية وعقارية", n: 124 },
   ],
   topCities: [
     { label: "الطائف", n: 690 },

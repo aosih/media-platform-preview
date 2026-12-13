@@ -7,7 +7,7 @@ import { greg, hijri, weekday } from "@/lib/date";
 import { img } from "@/lib/util";
 import { Gallery } from "@/components/Gallery";
 import { CopyButton } from "@/components/CopyButton";
-import { Monogram } from "@/components/ui";
+import { Logo } from "@/components/Logo";
 
 const GUESTS: Record<string, { eventId: string; coverage?: string }> = {
   sultan: { eventId: "e04", coverage: "sultan-wedding" },
@@ -28,13 +28,11 @@ export default async function GuestPage({ params }: { params: Promise<{ code: st
   const ready = cov && ev.stage === 4;
 
   return (
-    <main className="max-w-[640px] mx-auto px-4 pb-16">
-      <header className="flex items-center gap-3 py-5">
-        <Monogram letter={TENANT.initial} size={40} />
-        <div>
-          <div className="font-display text-[18px] font-semibold">{TENANT.name}</div>
-          <div className="label">تغطية الحفل</div>
-        </div>
+    <main className="brand max-w-[640px] mx-auto px-4 pb-16">
+      <div className="brand-bg" aria-hidden="true" />
+      <header className="flex items-center justify-between gap-3 py-4">
+        <Logo h={52} />
+        <div className="label">تغطية الحفل</div>
       </header>
 
       <section className="relative rounded-[20px] overflow-hidden mb-4">
@@ -72,17 +70,19 @@ export default async function GuestPage({ params }: { params: Promise<{ code: st
           <div>
             <h2 className="text-[18px] font-semibold m-0 mb-1">التغطية تنزل هنا</h2>
             <p className="text-muted m-0 text-[15px]">
-              احفظ الصفحة. أول ما تجهز الصور والفيديو تلقاها هنا، وتقدر تتابع الحفل مباشر على سناب.
+              احفظ الصفحة. أول ما تجهز الصور والفيديو تلقاها هنا.
             </p>
-            <a
-              href={`https://www.snapchat.com/add/${TENANT.snapchat}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-sm mt-4"
-              style={{ background: "#FFFC00", color: "#111" }}
-            >
-              تابع على سناب <span className="num">@{TENANT.snapchat}</span>
-            </a>
+            {TENANT.snapchat ? (
+              <a
+                href={`https://www.snapchat.com/add/${TENANT.snapchat}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm mt-4"
+                style={{ background: "#FFFC00", color: "#111" }}
+              >
+                تابع على سناب <span className="num">@{TENANT.snapchat}</span>
+              </a>
+            ) : null}
           </div>
         </section>
       )}

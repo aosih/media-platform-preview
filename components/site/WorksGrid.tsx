@@ -7,7 +7,7 @@ import { publicCoverages } from "@/lib/data";
 import { hijri } from "@/lib/date";
 import { img } from "@/lib/util";
 
-const FILTERS = ["الكل", "زواج", "ملكة", "حفل قبلي", "افتتاح", "تخرج"] as const;
+const FILTERS = ["الكل", "زواج", "ملكة", "مناسبة عائلية", "تخرج", "تغطية رسمية", "تصوير عقاري"] as const;
 
 export function WorksGrid({ limit }: { limit?: number }) {
   const [f, setF] = useState<(typeof FILTERS)[number]>("الكل");
@@ -30,11 +30,12 @@ export function WorksGrid({ limit }: { limit?: number }) {
           {list.map((c) => (
             <Link key={c.slug} href={`/site/coverage/${c.slug}/`} className="card overflow-hidden lift group">
               <div className="relative aspect-[16/10]">
-                <img src={img(c.img, true)} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                <img src={c.youtube ? `https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg` : img(c.img, true)} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                 <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 text-[13px] font-medium bg-black/50 rounded-full px-2.5 py-1">
-                  <Play size={12} fill="currentColor" aria-hidden="true" /> {c.video.split("—")[1]?.trim()}
+                  <Play size={12} fill="currentColor" aria-hidden="true" /> {c.youtube ? "يوتيوب" : c.video.split("—")[1]?.trim()}
                 </span>
+                {!c.real && <span className="absolute top-3 start-3 tag !bg-black/55 !text-white">تجريبي</span>}
               </div>
               <div className="p-4">
                 <div className="font-semibold">{c.title}</div>

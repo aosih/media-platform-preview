@@ -36,10 +36,10 @@ export default async function CoveragePage({ params }: { params: Promise<{ slug:
   return (
     <main>
       <section className="relative">
-        <img src={img(c.img)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />
+        <img src={c.youtube ? `https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg` : img(c.img)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,17,19,.2), var(--bg))" }} />
         <div className="relative max-w-[960px] mx-auto px-4 pt-8 pb-10 sm:pt-12">
-          <Link href="/site/works/" className="inline-flex items-center gap-1 text-[15px] text-muted mb-10">
+          <Link href="/site/works/" className="flex w-fit items-center gap-1 text-[15px] text-muted mb-10">
             <ArrowRight size={16} aria-hidden="true" /> كل الأعمال
           </Link>
           <span className="tag">{c.type}</span>
@@ -53,12 +53,24 @@ export default async function CoveragePage({ params }: { params: Promise<{ slug:
       <div className="max-w-[960px] mx-auto px-4 grid gap-8">
         <figure className="m-0">
           <div className="relative aspect-video rounded-[20px] overflow-hidden card">
-            <img src={img(c.img)} alt="" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 grid place-items-center bg-black/30">
-              <span className="w-16 h-16 rounded-full bg-white/90 text-[#111] grid place-items-center">
-                <Play size={26} fill="currentColor" aria-hidden="true" />
-              </span>
-            </div>
+            {c.youtube ? (
+              <iframe
+                className="absolute inset-0 w-full h-full"
+                src={`https://www.youtube-nocookie.com/embed/${c.youtube}?rel=0`}
+                title={c.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            ) : (
+              <>
+                <img src={img(c.img)} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <div className="absolute inset-0 grid place-items-center bg-black/30">
+                  <span className="w-16 h-16 rounded-full bg-white/90 text-[#111] grid place-items-center">
+                    <Play size={26} fill="currentColor" aria-hidden="true" />
+                  </span>
+                </div>
+              </>
+            )}
           </div>
           <figcaption className="label mt-2">{c.video} · يُعرض من يوتيوب بدون تكلفة استضافة</figcaption>
         </figure>
@@ -66,6 +78,11 @@ export default async function CoveragePage({ params }: { params: Promise<{ slug:
         <p className="text-[17px] leading-8 m-0 max-w-[60ch]">{c.summary}</p>
 
         <section>
+          {c.real && (
+            <p className="label m-0 mb-3">
+              الصور هنا تجريبية. في الحقيقة تنسحب من مجلد قوقل درايف حق التغطية، وأصحاب الحفل يستلمونها من صفحتهم الخاصة.
+            </p>
+          )}
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-[20px] font-semibold m-0">الصور</h2>
             <span className="label">
@@ -79,7 +96,13 @@ export default async function CoveragePage({ params }: { params: Promise<{ slug:
           <div>
             <h2 className="text-[18px] font-semibold m-0 mb-1">شارك التغطية</h2>
             <p className="text-muted m-0 mb-4 text-[15px]">
-              رابط مستقل لكل تغطية، يوصل للأهل والضيوف. شوهدت <Num>{c.views.toLocaleString("en-US")}</Num> مرة.
+              رابط مستقل لكل تغطية، يوصل للأهل والضيوف.
+              {c.views > 0 && (
+                <>
+                  {" "}
+                  شوهدت <Num>{c.views.toLocaleString("en-US")}</Num> مرة.
+                </>
+              )}
             </p>
             <ShareRow path={`/site/coverage/${c.slug}/`} title={c.title} />
           </div>

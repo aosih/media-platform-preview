@@ -7,22 +7,28 @@ export const PLATFORM = {
 };
 
 export const TENANT = {
-  name: "راكان الإعلامي",
-  shortName: "راكان",
-  initial: "ر",
-  role: "تغطيات إعلامية للزواجات والمناسبات",
-  region: "الطائف وما حولها",
-  bio: "أغطي الزواجات والحفلات القبلية والافتتاحات من 2017. فريق تصوير ومونتاج وتسليم سريع، وكل مناسبة لها صفحتها الخاصة.",
-  domain: "rakan-media.sa",
-  // اتركه فاضي في المعاينة: الواتساب ينفتح ويختار المستخدم المحادثة بنفسه
-  whatsapp: "",
-  snapchat: "rakan.media",
-  tiktok: "rakan.media",
-  x: "rakan_media",
-  accent: "#E2B35C",
+  name: "عبدالله بن مبارك",
+  title: "المصور عبدالله بن مبارك",
+  shortName: "عبدالله",
+  initial: "ع",
+  tagline: "كل لحظة تستحق أن تُروى",
+  role: "تغطية الزواجات والمناسبات والفعاليات بأسلوب سينمائي فاخر وصور تعيش العمر كله.",
+  bio: "مصوّر ومغطّي مناسبات. فيديو سينمائي وصور تعيش، وكل مناسبة لها صفحتها الخاصة اللي يستلم منها أصحابها تغطيتهم.",
+  domain: "binmubarak.sa", // مقترح — الدومين الفعلي يتحدد لاحقًا
+  whatsapp: "966531980604",
+  phone: "0531980604",
+  // حسابات التواصل تنضاف لما يأكدها (اللي في المحادثة منسوخ من موقع ثاني)
+  snapchat: "",
+  tiktok: "",
+  accent: "#CEB798", // ذهبي رملي من شعاره
+  brand: "#1E3845", // الأزرق البترولي من الصورة اللي أرسلها
+  logo: "/brand/logo-white.png",
+  logoColor: "/brand/logo-color.png",
+  logoInk: "/brand/logo-ink.png",
+  photo: "/brand/abdullah.jpg",
   since: 2017,
 };
 
-export const DEMO_TODAY = "2026-12-14"; // الاثنين 5 رجب 1448
+export const DEMO_TODAY = "2026-12-14"; // الاثنين ٥ رجب ١٤٤٨
 
-export const ACCENTS = ["#E2B35C", "#E07A5F", "#5FB3A1", "#8FB3E0", "#E7E2D6"];
+export const ACCENTS = ["#CEB798", "#E2B35C", "#E07A5F", "#5FB3A1", "#E7E2D6"];
