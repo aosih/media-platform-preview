@@ -1,7 +1,7 @@
-:HL["/media-platform-preview/_next/static/chunks/3gqw-mtk6kk5q.css","style"]
+:HL["/media-platform-preview/_next/static/chunks/2gejgp5jz2lx_.css","style"]
 :HC["/",""]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"id","t":"d","k":"e22","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"events","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"dashboard","h":96,"c":"$Q2"}]]
-0:{"b":"Ir7AqiDkXJ_eihUDzjBGC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bx0mDKPRQWAEWluhnPwRq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
