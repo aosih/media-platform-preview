@@ -1,5 +1,5 @@
-:HL["/media-platform-preview/_next/static/chunks/3-j2d52udwowp.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap","style"]
+:HL["/media-platform-preview/_next/static/chunks/2-8-9e8d43bd_.css","style"]
+:HC["/",""]
 :HL["/media-platform-preview/brand/logo-color.png","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"jOXookUWPk_YT9Rmd1VCg","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Dcn0Mpxso1Y268OSnzpAK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
