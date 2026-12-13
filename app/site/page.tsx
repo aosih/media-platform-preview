@@ -30,7 +30,7 @@ export default function SiteHome() {
           src={asset(TENANT.logo)}
           alt=""
           aria-hidden="true"
-          className="absolute left-1/2 -translate-x-1/2 -top-[4%] w-[150%] sm:w-[1200px] max-w-none opacity-[0.045] pointer-events-none select-none"
+          className="absolute left-1/2 -translate-x-1/2 -top-[4%] w-[150%] sm:w-[1200px] max-w-none opacity-[0.045] pointer-events-none select-none [mask-image:linear-gradient(to_bottom,black_35%,transparent_80%)]"
         />
         <div className="relative max-w-[1180px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-14 sm:pb-20">
           <div className="flex flex-col items-center text-center">
