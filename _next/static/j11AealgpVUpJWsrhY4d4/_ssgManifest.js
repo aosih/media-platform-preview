@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fclient\u002F[code]","\u002Fdashboard\u002Fevents\u002F[id]","\u002Fguest\u002F[code]","\u002Fsite\u002Fcoverage\u002F[slug]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

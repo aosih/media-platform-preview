@@ -1,0 +1,5 @@
+:HL["/media-platform-preview/_next/static/chunks/3-j2d52udwowp.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap","style"]
+:HL["/media-platform-preview/brand/logo-color.png","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"j11AealgpVUpJWsrhY4d4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
